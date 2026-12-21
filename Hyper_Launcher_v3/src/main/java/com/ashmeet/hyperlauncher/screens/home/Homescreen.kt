@@ -1,4 +1,4 @@
-package com.ashmeet.hyperlauncher.screens.home
+com.ashmeet.hyperlauncher.screens.home paketi
 
 import android.annotation.SuppressLint
 import android.content.SharedPreferences
@@ -91,18 +91,18 @@ import net.ashmeet.hyperlauncher.R
 @SuppressLint("LocalContextResourcesRead")
 @Composable
 fun MainMenuFragmentCompose(
-    onAboutClick: () -> Unit,
-    onSocialMediaClick: () -> Unit,
-    onCustomControlsClick: () -> Unit,
-    onInstallJarClick: () -> Unit,
-    onShareLogsClick: () -> Unit,
-    onOpenFilesClick: () -> Unit,
-    onEditProfileClick: (DisplayInstance?) -> Unit,
-    onPlayClick: () -> Unit,
-    onVersionSpinnerClick: () -> Unit,
-    onAccountManagerClick: () -> Unit,
-    onContentInstallerClick: () -> Unit = {},
-    onInstanceDirectoryClick: () -> Unit = {},
+    onAboutClick: () -> Birim,
+    onSocialMediaClick: () -> Birim,
+    onCustomControlsClick: () -> Birim,
+    onInstallJarClick: () -> Birim,
+    onShareLogsClick: () -> Birim,
+    onOpenFilesClick: () -> Birim,
+    onEditProfileClick: (DisplayInstance?) -> Birim,
+    onPlayClick: () -> Birim,
+    onVersionSpinnerClick: () -> Birim,
+    onAccountManagerClick: () -> Birim,
+    onContentInstallerClick: () -> Birim = {},
+    onInstanceDirectoryClick: () -> Birim = {},
     onRecordingsGalleryClick: () -> Unit = {},
 ) {
     val context = LocalContext.current
@@ -115,11 +115,11 @@ fun MainMenuFragmentCompose(
     var selectedInstance by remember {
         mutableStateOf(
             if (isPreview) null
-            else try { Instances.loadSelectedInstance() } catch (_: Exception) { null }
+            aksi takdirde, Instances.loadSelectedInstance() yöntemini deneyin ve bir istisna yakalayın (_: Exception) ve null değerini girin.
         )
     }
 
-    if (!isPreview) {
+    eğer (!isPreview) {
         DisposableEffect(Unit) {
             val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
                 if (key == "hide_sidebar") {
@@ -139,11 +139,11 @@ fun MainMenuFragmentCompose(
         }
     }
 
-    SideEffect {
-        if (!isPreview) {
+    Yan Etki {
+        eğer (!isPreview) {
             val instance = try { Instances.loadSelectedInstance() } catch (_: Exception) { null }
-            if (selectedInstance != instance) {
-                selectedInstance = instance
+            eğer (selectedInstance != instance) {
+                selectedInstance = örnek
             }
         }
     }
@@ -157,7 +157,7 @@ fun MainMenuFragmentCompose(
 
         val accountListener = ExtraListener<Any> { _, _ ->
             currentAccount = Accounts.getCurrent()
-            false
+            yanlış
         }
 
         ExtraCore.addExtraListener(ExtraConstants.REFRESH_ACCOUNT_SPINNER, accountListener)
@@ -170,9 +170,9 @@ fun MainMenuFragmentCompose(
     val skinHead by SkinUtils.rememberSkinHead2D(currentAccount)
 
     val instanceIcon = remember(selectedInstance) {
-        if (!isPreview && selectedInstance != null) {
+        Eğer önizleme mevcut değilse ve seçili örnek boş değilse,
             InstanceIconProvider.fetchIcon(context.resources, selectedInstance!!)
-        } else {
+        } aksi halde {
             null
         }
     }
@@ -180,33 +180,33 @@ fun MainMenuFragmentCompose(
     val headInteractionSource = remember { MutableInteractionSource() }
     val isHeadPressed by headInteractionSource.collectIsPressedAsState()
     val headScale by animateFloatAsState(
-        targetValue = if (isHeadPressed) 0.92f else 1f,
+        hedefDeğer = eğer (kafa basılıysa) 0,92f, aksi halde 1f,
         animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow
+            sönümlemeOranı = Yay.SönümlemeOranıOrtaSıçramalı,
+            sertlik = Yay.DüşükSertlik
         ),
-        label = "headScale"
+        etiket = "headScale"
     )
 
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = if (hasBackground) Color.Transparent else MaterialTheme.colorScheme.surface.copy(alpha = 0.1f),
+    Yüzey(
+        değiştirici = Değiştirici.fillMaxSize(),
+        renk = eğer (arka plan varsa) Renk.Şeffaf değilse MalzemeTeması.renkŞeması.yüzey.kopyala(alfa = 0.1f),
         contentColor = MaterialTheme.colorScheme.onBackground,
-        tonalElevation = 3.dp
+        tonalElevation = 3dp
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            val isPortrait = maxHeight > maxWidth
+            val isPortrait = maksimum Yükseklik > maksimum Genişlik
 
-            if (isPortrait) {
-                Column(
-                    modifier = Modifier
+            eğer (dikey ise) {
+                Sütun(
+                    değiştirici = Değiştirici
                         .fillMaxSize()
                         .padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Column(
-                        modifier = Modifier
+                    Sütun(
+                        değiştirici = Değiştirici
                             .fillMaxWidth()
                             .weight(1f)
                             .verticalScroll(rememberScrollState()),
@@ -227,7 +227,7 @@ fun MainMenuFragmentCompose(
                         )
                     }
                     SidebarCardContent(
-                        modifier = Modifier.fillMaxWidth(),
+                        değiştirici = Değiştirici.fillMaxWidth(),
                         hasBackground = hasBackground,
                         backgroundTransparency = backgroundTransparency,
                         headScale = headScale,
@@ -243,24 +243,24 @@ fun MainMenuFragmentCompose(
                         showHead = false
                     )
                 }
-            } else {
-                Box(
-                    modifier = Modifier
+            } aksi halde {
+                Kutu(
+                    değiştirici = Değiştirici
                         .fillMaxSize()
                 ) {
-                    Row(
-                        modifier = Modifier
+                    Satır(
+                        değiştirici = Değiştirici
                             .fillMaxSize()
                             .padding(12.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         val rightSidebarWidth = 260.dp
-                        if (!hideActionButtons) {
-                            Column(
-                                modifier = Modifier
+                        eğer (!hideActionButtons) {
+                            Sütun(
+                                değiştirici = Değiştirici
                                     .fillMaxHeight()
                                     .weight(1f)
-                                    .padding(end = 8.dp)
+                                    .padding(end = 8dp)
                                     .verticalScroll(rememberScrollState()),
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
@@ -278,12 +278,12 @@ fun MainMenuFragmentCompose(
                                     onOpenFilesClick = onOpenFilesClick
                                 )
                             }
-                        } else {
+                        } aksi halde {
                             Spacer(modifier = Modifier.weight(1f))
                         }
 
                         SidebarCardContent(
-                            modifier = Modifier
+                            değiştirici = Değiştirici
                                 .width(rightSidebarWidth)
                                 .fillMaxHeight(),
                             hasBackground = hasBackground,
@@ -309,107 +309,107 @@ fun MainMenuFragmentCompose(
 @Composable
 private fun ActionCardsContent(
     hideActionButtons: Boolean,
-    isPortrait: Boolean,
-    onAboutClick: () -> Unit,
-    onSocialMediaClick: () -> Unit,
-    onCustomControlsClick: () -> Unit,
-    onContentInstallerClick: () -> Unit,
-    onInstanceDirectoryClick: () -> Unit,
-    onRecordingsGalleryClick: () -> Unit,
-    onInstallJarClick: () -> Unit,
-    onShareLogsClick: () -> Unit,
-    onOpenFilesClick: () -> Unit
+    isPortrait: Mantıksal,
+    onAboutClick: () -> Birim,
+    onSocialMediaClick: () -> Birim,
+    onCustomControlsClick: () -> Birim,
+    onContentInstallerClick: () -> Birim,
+    onInstanceDirectoryClick: () -> Birim,
+    onRecordingsGalleryClick: () -> Birim,
+    onInstallJarClick: () -> Birim,
+    onShareLogsClick: () -> Birim,
+    onOpenFilesClick: () -> Birim
 ) {
-    if (!hideActionButtons) {
-        Column(
-            modifier = Modifier
+    eğer (!hideActionButtons) {
+        Sütun(
+            değiştirici = Değiştirici
                 .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             ActionCard(
-                modifier = Modifier
+                değiştirici = Değiştirici
                     .fillMaxWidth()
                     .height(60.dp),
-                title = translatedText(stringResource(R.string.home_about)),
-                icon = Icons.Rounded.Info,
-                position = CardPosition.TOP,
+                başlık = translatedText(stringResource(R.string.home_about)),
+                simge = Icons.Rounded.Info,
+                konum = CardPosition.TOP,
                 onClick = onAboutClick
             )
             ActionCard(
-                modifier = Modifier
+                değiştirici = Değiştirici
                     .fillMaxWidth()
                     .height(60.dp),
-                title = translatedText(stringResource(id = R.string.mcl_button_social_media)),
-                icon = Icons.Rounded.Share,
-                position = CardPosition.MIDDLE,
+                başlık = translatedText(stringResource(id = R.string.mcl_button_social_media)),
+                simge = Icons.Rounded.Share,
+                konum = CardPosition.ORTA,
                 onClick = onSocialMediaClick
             )
 
             ActionCard(
-                modifier = Modifier
+                değiştirici = Değiştirici
                     .fillMaxWidth()
                     .height(60.dp),
-                title = translatedText(stringResource(id = R.string.mcl_option_customcontrol)),
-                icon = Icons.Rounded.Build,
-                position = CardPosition.MIDDLE,
+                başlık = translatedText(stringResource(id = R.string.mcl_option_customcontrol)),
+                simge = Icons.Rounded.Build,
+                konum = CardPosition.ORTA,
                 onClick = onCustomControlsClick
             )
 
-            if (isPortrait) {
+            eğer (dikey ise) {
                 ActionCard(
-                    modifier = Modifier
+                    değiştirici = Değiştirici
                         .fillMaxWidth()
                         .height(60.dp),
-                    title = translatedText(stringResource(R.string.home_content_installer)),
-                    icon = Icons.Rounded.Download,
-                    position = CardPosition.MIDDLE,
+                    başlık = translatedText(stringResource(R.string.home_content_installer)),
+                    simge = Icons.Rounded.Download,
+                    konum = CardPosition.ORTA,
                     onClick = onContentInstallerClick
                 )
                 ActionCard(
-                    modifier = Modifier
+                    değiştirici = Değiştirici
                         .fillMaxWidth()
                         .height(60.dp),
-                    title = translatedText(stringResource(R.string.home_instance_directory)),
-                    icon = Icons.Rounded.Folder,
-                    position = CardPosition.MIDDLE,
+                    başlık = translatedText(stringResource(R.string.home_instance_directory)),
+                    simge = Icons.Rounded.Folder,
+                    konum = CardPosition.ORTA,
                     onClick = onInstanceDirectoryClick
                 )
                 ActionCard(
-                    modifier = Modifier
+                    değiştirici = Değiştirici
                         .fillMaxWidth()
                         .height(60.dp),
-                    title = translatedText(stringResource(R.string.home_recordings_gallery)),
-                    icon = Icons.Rounded.Videocam,
-                    position = CardPosition.MIDDLE,
+                    başlık = translatedText(stringResource(R.string.home_recordings_gallery)),
+                    simge = Icons.Rounded.Videocam,
+                    konum = CardPosition.ORTA,
                     onClick = onRecordingsGalleryClick
                 )
             }
 
             ActionCard(
-                modifier = Modifier
+                değiştirici = Değiştirici
                     .fillMaxWidth()
                     .height(60.dp),
-                title = translatedText(stringResource(id = R.string.main_install_jar_file)),
-                icon = Icons.Rounded.Add,
-                position = CardPosition.MIDDLE,
+                başlık = translatedText(stringResource(id = R.string.main_install_jar_file)),
+                simge = Icons.Rounded.Add,
+                konum = CardPosition.ORTA,
                 onClick = onInstallJarClick
             )
             ActionCard(
-                modifier = Modifier
+                değiştirici = Değiştirici
                     .fillMaxWidth()
                     .height(60.dp),
-                title = translatedText(stringResource(id = R.string.main_share_logs)),
-                icon = Icons.AutoMirrored.Rounded.Send,
-                position = CardPosition.MIDDLE,
+                başlık = translatedText(stringResource(id = R.string.main_share_logs)),
+                simge = Icons.AutoMirrored.Rounded.Send,
+                konum = CardPosition.ORTA,
                 onClick = onShareLogsClick
             )
             ActionCard(
-                modifier = Modifier
+                değiştirici = Değiştirici
                     .fillMaxWidth()
                     .height(60.dp),
-                title = translatedText(stringResource(id = R.string.mcl_button_open_directory)),
-                icon = Icons.Rounded.Search,
-                position = CardPosition.BOTTOM,
+                başlık = translatedText(stringResource(id = R.string.mcl_button_open_directory)),
+                simge = Icons.Rounded.Search,
+                konum = CardPosition.BOTTOM,
                 onClick = onOpenFilesClick
             )
         }
@@ -418,45 +418,39 @@ private fun ActionCardsContent(
 
 @Composable
 private fun SidebarCardContent(
-    modifier: Modifier = Modifier,
+    değiştirici: Değiştirici = Değiştirici,
     hasBackground: Boolean,
     backgroundTransparency: Float,
     headScale: Float,
     headInteractionSource: MutableInteractionSource,
-    currentAccount: Account?,
+    currentAccount: Hesap?,
     skinHead: android.graphics.Bitmap?,
     instanceIcon: android.graphics.drawable.Drawable?,
     selectedInstance: DisplayInstance?,
-    onAccountManagerClick: () -> Unit,
-    onVersionSpinnerClick: () -> Unit,
-    onEditProfileClick: (DisplayInstance?) -> Unit,
-    onPlayClick: () -> Unit,
+    onAccountManagerClick: () -> Birim,
+    onVersionSpinnerClick: () -> Birim,
+    onEditProfileClick: (DisplayInstance?) -> Birim,
+    onPlayClick: () -> Birim,
     showHead: Boolean = true
 ) {
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(32.dp),
-        color = if (hasBackground) MaterialTheme.colorScheme.surface.copy(alpha = backgroundTransparency)
-                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f),
+    Yüzey(
+        değiştirici = değiştirici,
+        şekil = YuvarlakKöşeŞekli(32dp),
+        renk = eğer (arka plan varsa) MaterialTheme.colorScheme.surface.copy(alpha = backgroundTransparency)
+                aksi takdirde MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f),
         tonalElevation = 0.dp,
     ) {
-        Column(
-            modifier = (if (showHead) Modifier.fillMaxSize() else Modifier.fillMaxWidth())
-                .padding(16.dp),
+        Sütun(
+            değiştirici = (if (showHead) Modifier.fillMaxSize() else Modifier.fillMaxWidth())
+                .padding(16dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
 
-            if (showHead) {
-                Column(
-                    modifier = Modifier.weight(1f),
+            eğer (showHead) {
+                Sütun(
+                    değiştirici = Değiştirici.ağırlık(1f),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(64.dp)
-                            .scale(headScale)
-                            .clickable(
-                                interactionSource = headInteractionSource,
-      
+                    Kutu(
